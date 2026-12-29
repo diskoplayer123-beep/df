@@ -84,3 +84,5 @@ d.append(r,p);$("qz").append(d)});
 ["Numerical: Cr³⁺ (Z = 24) ka magnetic moment?","3d³, n = 3. μ = √15 = 3.87 BM"],
 ["Numerical: kisi ion ka μ = 4.90 BM hai. Unpaired electrons kitne?","√(n(n+2)) = 4.90, to n(n+2) = 24, isliye n = 4"]
 ].forEach(([a,b])=>{const d=document.createElement("details");d.innerHTML=`<summary>${a}</summary><p>${b}</p>`;$("pr").append(d)});
+const behind=document.querySelectorAll("header,main,footer");behind.forEach(e=>e.inert=true);$("start").focus();
+$("start").onclick=()=>{$("curtain").classList.add("open");behind.forEach(e=>e.inert=false);setTimeout(()=>$("curtain").remove(),1500)};
