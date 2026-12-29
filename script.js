@@ -1,3 +1,6 @@
+const hasFinder=!!document.getElementById("q"),hasCurtain=!!document.getElementById("curtain");
+const stash=document.createElement("div");stash.hidden=true;document.body.append(stash);
+stash.innerHTML=Object.entries({els:"datalist",q:'input value="Iron"',ion:"select",out:"div",mode:"select",zoom:'input value="100"',sp:'input value="1"',c:"canvas",t:"select",chart:"div",nm:"div",gal:"div",ln:"div",faqs:"div",pr:"div",qz:"div",score:"p"}).filter(([id])=>!document.getElementById(id)).map(([id,tag])=>{const n=tag.split(" ")[0];return `<${tag} id="${id}">${id=="ion"?'<option value="0"></option>':id=="mode"?'<option value="bohr"></option>':""}${n=="input"?"":`</${n}>`}`}).join("");
 const $=i=>document.getElementById(i);
 const N="Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Caesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson".split(" ");
 const S="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
@@ -84,5 +87,8 @@ d.append(r,p);$("qz").append(d)});
 ["Numerical: Cr³⁺ (Z = 24) ka magnetic moment?","3d³, n = 3. μ = √15 = 3.87 BM"],
 ["Numerical: kisi ion ka μ = 4.90 BM hai. Unpaired electrons kitne?","√(n(n+2)) = 4.90, to n(n+2) = 24, isliye n = 4"]
 ].forEach(([a,b])=>{const d=document.createElement("details");d.innerHTML=`<summary>${a}</summary><p>${b}</p>`;$("pr").append(d)});
-const behind=document.querySelectorAll("header,main,footer");behind.forEach(e=>e.inert=true);$("start").focus();
-$("start").onclick=()=>{$("curtain").classList.add("open");behind.forEach(e=>e.inert=false);setTimeout(()=>$("curtain").remove(),1500)};
+if(hasCurtain){let seen;try{seen=sessionStorage.getItem("started")}catch(e){}
+if(seen)$("curtain").remove();else{const behind=document.querySelectorAll("header,main,footer");behind.forEach(e=>e.inert=true);$("start").focus();
+$("start").onclick=()=>{try{sessionStorage.setItem("started","1")}catch(e){}$("curtain").classList.add("open");behind.forEach(e=>e.inert=false);setTimeout(()=>$("curtain").remove(),1500)}}}
+if(hasFinder){const el=new URLSearchParams(location.search).get("el");if(el){$("q").value=el;show()}}
+else document.addEventListener("click",e=>{const b=e.target.closest("#nm button,.card button");if(!b)return;e.stopPropagation();const card=b.closest(".card");location.href="finder.html?el="+(card?card.querySelector("h3"):b).textContent.split(" ")[1]},true);
