@@ -23,7 +23,7 @@ const cv=$("c"),g=cv.getContext("2d");let drag,t=0;
 cv.onpointerdown=e=>{drag=e;cv.setPointerCapture(e.pointerId)};cv.onpointerup=cv.onpointercancel=()=>drag=null;
 cv.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag.clientX)/100;pitch+=(e.clientY-drag.clientY)/100;drag=e}};
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function draw(){const w=cv.width=cv.clientWidth,h=cv.height=340,k=$("zoom").value/100*Math.min(w,h)/340,css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n);
+function draw(){const w=cv.width=cv.clientWidth,h=cv.height=cv.clientHeight,k=$("zoom").value/100*Math.min(w,h)/340,css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n);
 const P=(x,y,z)=>{const a=x*Math.cos(yaw)+z*Math.sin(yaw),b=z*Math.cos(yaw)-x*Math.sin(yaw);return[w/2+a*k,h/2-(y*Math.cos(pitch)-b*Math.sin(pitch))*k]};
 const dot=(p,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(...p,r,0,7);g.fill()};
 const m=$("mode").value;
@@ -58,7 +58,7 @@ el.className="card";el.innerHTML=`<h3>${z}. ${name} (${S[z-1]})</h3><canvas></ca
 const o={cv:el.querySelector("canvas"),sh:[2,8,8+c["3d"],c["4s"]],s:S[z-1],y:.6,p:.5,d:null};o.cv.style.touchAction="pan-y";
 o.cv.onpointerdown=e=>{o.d=e;o.cv.setPointerCapture(e.pointerId)};o.cv.onpointerup=o.cv.onpointercancel=()=>o.d=null;o.cv.onpointermove=e=>{if(o.d){o.y+=(e.clientX-o.d.clientX)/80;o.p+=(e.clientY-o.d.clientY)/80;o.d=e}};
 el.querySelector("button").onclick=()=>{$("q").value=name;$("ion").value=0;$("mode").value="bohr";show();$("c").scrollIntoView({block:"center"})};return o});
-function spin(){cards.forEach(o=>{const w=o.cv.width=o.cv.clientWidth,h=o.cv.height=200;atom(o.cv.getContext("2d"),w,h,o.sh,o.y,o.p,Math.min(w,h)/340,t,o.s);if(!still&&!o.d)o.y+=.004});requestAnimationFrame(spin)}spin();
+function spin(){cards.forEach(o=>{const w=o.cv.width=o.cv.clientWidth,h=o.cv.height=o.cv.clientHeight;atom(o.cv.getContext("2d"),w,h,o.sh,o.y,o.p,Math.min(w,h)/340,t,o.s);if(!still&&!o.d)o.y+=.004});requestAnimationFrame(spin)}spin();
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 [["3d series (d-block)",R(21,30)],["4d series (d-block)",R(39,48)],["5d series (d-block)",[57,...R(72,80)]],["6d series (d-block)",[89,...R(104,112)]],["Lanthanoids (4f)",R(58,71)],["Actinoids (5f)",R(90,103)]].forEach(([head,list])=>{const h=document.createElement("h3"),d=document.createElement("div");h.textContent=head;d.className="chips";
 list.forEach(z=>{const b=document.createElement("button");b.textContent=`${z} ${N[z-1]} (${S[z-1]})`;b.onclick=()=>{$("q").value=N[z-1];$("ion").value=0;$("mode").value="bohr";show();$("out").scrollIntoView({block:"start"})};d.append(b)});$("nm").append(h,d)});
